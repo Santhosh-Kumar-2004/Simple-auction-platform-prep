@@ -1,0 +1,123 @@
+Core actors in Auction system:
+    | Actor                 | Meaning              |
+    | ----------------------| -------------------- |
+    | Seller                | Creates the auction  |
+    | Buyer/Bidder          | Places bids          |
+    | Auction Engine(Admin) | Controls rules       |
+    | System                | Validates everything |
+
+
+Core entities (tables / models)
+    User:
+        name
+        email
+        Aadhaar (if KYC)
+    Auction:
+        title
+        base_price
+        start_time
+        end_time
+    Bid:
+        bid_amount
+        bidder
+        time
+    Transaction:
+        winner
+        final price
+        payment status
+
+
+Must-have features (non-negotiable):
+    User authentication
+    Auction creation
+    Real-time bidding(Websockets)
+    Bid validation
+    Winner selection(High Bid Price)
+    Audit logs
+
+
+Real-world flow of aadhar verification(simplified)
+    User enters Aadhaar
+            ↓
+    Your backend sends request
+            ↓
+    Authorized KYC provider
+            ↓
+    UIDAI confirmation (Yes / No)
+
+
+The Six Data Quality Dimensions:
+    1. Accuracy
+    2. Completeness
+    3. Consistency
+    4. Validity
+    5. Timeliness
+    6. Uniqueness
+
+Architecture:
+    React UI
+    ↓
+    FastAPI Router
+    ↓
+    Data Quality Layer   ← WE BUILD THIS
+    ↓
+    Database
+
+
+App authentication flow: 
+    Your App (AUA / KUA)
+            ↓
+    ASA (Secure Gateway)
+            ↓
+    UIDAI (Aadhaar DB)
+
+Popular KYC API Providers in India:
+    🔹 Signzy
+    Aadhaar e-KYC
+    PAN verification
+    Face match
+    Used by banks & fintechs
+
+    🔹 Karza Technologies
+    Aadhaar (masked)
+    PAN, GST
+    Company data
+    Heavy compliance focus
+
+    🔹 IDf
+    Aadhaar XML
+    Video KYC
+    Face recognition
+    Fraud detection
+
+    🔹 Onfido
+    Document verification
+    Face matching
+    Used globally
+
+    🔹 Digio
+    Aadhaar eSign
+    KYC + agreements
+    Startup-friendly
+
+    User → enters Aadhaar
+    Backend → calls KYC API
+    API → returns verified / failed
+    You → store verification status
+
+
+Architecture Terms:
+    React UI
+    ↓
+    Pydantic Schema (basic validation)
+    ↓
+    Custom Validators (business rules)
+    ↓
+    Rule Engine (apply quality dimensions)
+    ↓
+    Middleware (global enforcement)
+    ↓
+    Logging (visibility & audit)
+    ↓
+    Database
+
